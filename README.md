@@ -19,14 +19,7 @@ az account set --subscription "<SUBSCRIPTION_ID_OR_NAME>"
 - `variables.tf`: Input variables for region, names, address spaces, subnets, tags
 - `main.tf`: Resources for resource group, VNet, and subnets
 - `outputs.tf`: Useful outputs
-- `example.tfvars`: Example configuration (copy to `terraform.tfvars` and edit)
-
-## Configure inputs
-Copy the example and customize values:
-```bash
-cp example.tfvars terraform.tfvars
-```
-Edit `terraform.tfvars` as needed (resource group name, location, VNet and subnets).
+- `terraform.tfvars` 
 
 ## Initialize
 ```bash

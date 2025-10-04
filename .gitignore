@@ -17,3 +17,4 @@ terraform.tfvars
 
 # macOS
 .DS_Store
+/ssh-key/*
