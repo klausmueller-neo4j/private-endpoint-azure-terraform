@@ -41,3 +41,53 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+# Private Endpoint Variables
+variable "private_endpoint_name" {
+  description = "Name of the private endpoint"
+  type        = string
+  default     = "pep-neo4j-aura"
+}
+
+variable "private_endpoint_nic_name" {
+  description = "Name of the network interface for the private endpoint"
+  type        = string
+  default     = "nic-pep-neo4j-aura"
+}
+
+variable "aura_private_link_service_alias" {
+  description = "Private link service alias of the Neo4j Aura instance"
+  type        = string
+}
+
+
+variable "private_endpoint_subnet_name" {
+  description = "Name of the subnet to use for the private endpoint"
+  type        = string
+  default     = "snet-private-link-aura-1"
+}
+
+# Private DNS Variables
+variable "private_dns_zone_name" {
+  description = "Name of the Private DNS zone for Neo4j Aura"
+  type        = string
+}
+
+variable "dns_record_name" {
+  description = "Name of the DNS A record"
+  type        = string
+  default     = "*"
+}
+
+variable "dns_vnet_link_name" {
+  description = "Name of the Private DNS zone to virtual network link"
+  type        = string
+  default     = "dns-link-neo4j-aura"
+}
+
+# Controls whether to create the test VM resources
+variable "create_test_vm" {
+  description = "If true, creates a small Ubuntu VM for connectivity testing"
+  type        = bool
+  default     = false
+}
