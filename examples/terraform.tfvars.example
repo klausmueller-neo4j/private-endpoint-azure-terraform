@@ -1,0 +1,49 @@
+# Example terraform.tfvars for Azure Private Link to Neo4j Aura
+# Copy this file to terraform.tfvars and adjust values as needed.
+
+# Core
+resource_group_name = "private-link-aura"
+location            = "uksouth"
+vnet_name           = "vnet-support-lab"
+address_space       = ["10.100.0.0/16"]
+
+subnets = [
+  {
+    name             = "snet-private-link-aura-1"
+    address_prefixes = ["10.100.1.0/24"]
+  },
+  {
+    name             = "snet-private-link-aura-2"
+    address_prefixes = ["10.100.2.0/24"]
+  }
+]
+
+# Private Endpoint
+private_endpoint_name         = "pep-neo4j-aura"
+private_endpoint_nic_name     = "nic-pep-neo4j-aura"
+private_endpoint_subnet_name  = "snet-private-link-aura-1"
+
+# IMPORTANT: Set your Neo4j Aura Private Link Service alias here.
+# It typically looks like:
+#   production-orch-xxxxxx-service.xxxxxxxxxxxxxxxxxx.uksouth.azure.privatelinkservice
+aura_private_link_service_alias = "<your-aura-privatelink-alias>"
+
+# Private DNS
+# Usually: production-orch-<id>.neo4j.io
+private_dns_zone_name = "production-orch-xxxxx.neo4j.io"
+dns_record_name       = "*"
+dns_vnet_link_name    = "dns-link-neo4j-aura"
+
+# Optional: Create a tiny Ubuntu test VM to validate connectivity
+# Note: Terraform expects an SSH public key at ssh-key/id_rsa.pub (relative to repo root)
+# If you prefer a different key, update main.tf admin_ssh_key path accordingly.
+create_test_vm = true
+
+# Tags
+tags = {
+  env     = "dev"
+  project = "private-link-aura"
+}
+
+
+

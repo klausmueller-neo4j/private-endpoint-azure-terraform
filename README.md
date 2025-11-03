@@ -17,7 +17,6 @@ Azure Private Link enables private connectivity from your Azure Virtual Network 
 This project specifically creates a private endpoint connection to Neo4j Aura, which provides:
 - **Private Access**: Connect to your Neo4j database instances privately
 - **Secure Communication**: All traffic between your applications and Aura stays within Azure's network
-- **Simplified Connectivity**: Use private IP addresses instead of public endpoints
 
 ## Architecture Overview
 
@@ -31,6 +30,7 @@ Your Application (VNet) → Private Endpoint → Neo4j Aura Service
 - Azure subscription access
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
 - [Terraform](https://developer.hashicorp.com/terraform/downloads)
+- [Aura VDC account](https://neo4j.com/docs/aura/security/secure-connections/)
 
 ## Authenticate and select subscription
 ```bash
